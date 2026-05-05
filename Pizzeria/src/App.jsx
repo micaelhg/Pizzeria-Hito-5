@@ -1,26 +1,31 @@
-
 import "bootstrap/dist/css/bootstrap.min.css"; // Importamos CSS
 import "bootstrap/dist/js/bootstrap.bundle";
-import NavBar from "./components/NavBar"
-import Home from "./components/Home"
+import NavBar from "./components/NavBar";
+import Home from "./pages/Home";
 import Footer from "./components/Footer";
-import Register from "./components/Register";
-import Login from "./components/Login";
-import Cart from "./components/Cart";
-import Pizza from "./components/Pizza"
-
+import Register from "./pages/Register";
+import Login from "./pages/Login";
+import Cart from "./pages/Cart";
+import Pizza from "./pages/Pizza";
+import Profile from "./pages/profile";
+import NotFound from "./pages/NotFound";
+import { Routes, Route } from "react-router";
 
 function App() {
   return (
     <>
       <div>
-       <NavBar></NavBar>
-      {/*   <Login></Login>
-        <Register></Register> */}
-{/*          <Home></Home> 
- */}{/*          <Cart></Cart> */}
-        <Pizza> </Pizza>
-         <Footer></Footer>
+        <NavBar></NavBar>
+        <Routes>
+          <Route path="/home" element={<Home />}></Route>
+          <Route path="/register" element={<Register />}></Route>
+          <Route path="/login" element={<Login />}></Route>
+          <Route path="/cart" element={<Cart />}></Route>
+          <Route path="/pizza/p001" element={<Pizza />}></Route>
+          <Route path="/profile" element={<Profile />}></Route>
+          <Route path="*" element={<NotFound />}></Route>
+        </Routes>
+        <Footer></Footer>
       </div>
     </>
   );

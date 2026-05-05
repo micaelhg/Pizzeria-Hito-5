@@ -10,8 +10,8 @@ function validPasword(password){
 
 function validarInputs(email, password) {
   let valid = false
-  if (email && password ) { // Si no estan vacios
-    if (validPasword(password)) {  //Contraseña valida (>6)
+  if (email && password ) { 
+    if (validPasword(password)) {  
         valid = true
     }  
   }
@@ -22,27 +22,27 @@ function Login() {
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
   return (
-    <div class="container m-4">
-      <div class="card shadow p-4">
-        <h2 class="text-center mb-4">Crear cuenta</h2>
+    <div className="container-fluid m-4">
+      <div className="card shadow p-4 mx-auto w-50">
+        <h2 className="text-center mb-4">Iniciar Sesion</h2>
         <form action="#" method="post">
-          <div class="mb-3">
+          <div className="mb-3">
             <p>Ingresa tu correo</p>
             <input
               type="email"
               id="email"
               placeholder="Ingresa tu correo"
-              class="form-control"
+              className="form-control"
               onChange={(e) => setEmail(e.target.value)}
             />
           </div>
-          <div class="mb-3">
+          <div className="mb-3">
             <p>Ingresa tu contraseña</p>
             <input
               type="password"
               id="password"
               placeholder="Ingresa tu contraseña"
-              class="form-control"
+              className="form-control"
               onChange={(e) => setPassword(e.target.value)}
             />
             <p
@@ -56,7 +56,7 @@ function Login() {
 
           <button
             type="button"
-            class="btn btn-primary w-100"
+            className="btn btn-primary w-100"
             onClick={()=>
               validarInputs(email, password) ?
                 alert("Exito al iniciar sesión")

@@ -25,8 +25,8 @@ function Register() {
   const [password, setPassword] = useState("")
   const [passwordConfirm, setPasswordConfirm] = useState("")
   return (
-    <div class="container m-4">
-      <div class="card shadow p-4">
+    <div class="container-fluid m-4">
+      <div class="card shadow p-4 mx-auto w-50">
         <h2 class="text-center mb-4">Crear cuenta</h2>
         <form action="#" method="post">
           <div class="mb-3">

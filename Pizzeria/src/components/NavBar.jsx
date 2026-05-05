@@ -3,6 +3,7 @@ import Nav from "react-bootstrap/Nav";
 import Navbar from "react-bootstrap/Navbar";
 import "./coloresInstitucionales.css";
 import { valorCL } from "../utils/valorCL";
+import { Link } from "react-router";
 
 function Nbar() {
   const total = 25000;
@@ -15,10 +16,12 @@ function Nbar() {
             <img src="/img/logo.png" alt="logo" width={50} />
           </Navbar.Brand>
           <Nav className="me-auto fw-bold fs-5 ">
-            <Nav.Link href="#home">🍕 Home</Nav.Link>
+            <Nav.Link as={Link} to="/home">
+              🍕 Home
+            </Nav.Link>
             <Nav.Link
-              href="#profile"
-              className={token == false ? "d-none" : null} //Operador ternario
+            as={Link} to="/profile"
+            className={token == false ? "d-none" : null} //Operador ternario
             >
               🔓 Profile
             </Nav.Link>{" "}
@@ -28,18 +31,23 @@ function Nbar() {
             >
               🔒 Logout
             </Nav.Link>
-            <Nav.Link href="#Login" className={token == true ? "d-none" : null}>
+            <Nav.Link
+              as={Link}
+              to="/login"
+              className={token == true ? "d-none" : null}
+            >
               🔐 Login
             </Nav.Link>
             <Nav.Link
-              href="#Register"
+              as={Link}
+              to="/register"
               className={token == true ? "d-none" : null}
             >
               🔐 Register
             </Nav.Link>
           </Nav>
           <Nav className="fw-bold fs-5 ">
-            <Nav.Link active href="#Total" className="rounded yellowbg">
+            <Nav.Link as={Link} to="/cart" className="rounded yellowbg">
               🛒 Total: $ {valorCL(total)}
             </Nav.Link>
           </Nav>
