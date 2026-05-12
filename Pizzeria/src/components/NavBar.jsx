@@ -20,7 +20,7 @@ function Nbar() {
               🍕 Home
             </Nav.Link>
             <Nav.Link
-            as={Link} to="/Profile"
+            as={Link} to="/profile"
             className={token == false ? "d-none" : null} //Operador ternario
             >
               🔓 Profile

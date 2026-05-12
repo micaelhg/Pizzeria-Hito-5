@@ -2,7 +2,7 @@
 
 Proyecto desarrollado con React y Vite para el curso de Desafio Latam.
 
-En este punto del proyecto se completó el hito 4, enfocado en el consumo de datos desde una API y la creación de la vista de detalle de una pizza.
+En este punto del proyecto se completó el hito 5, enfocado en la implementación de rutas, navegación entre vistas y la creación de la vista de perfil de usuario.
 
 ## Tecnologías
 
@@ -10,6 +10,7 @@ En este punto del proyecto se completó el hito 4, enfocado en el consumo de dat
 - Vite
 - Bootstrap
 - React Bootstrap
+- React Router
 - JavaScript
 
 ## Funcionalidades implementadas
@@ -23,6 +24,11 @@ En este punto del proyecto se completó el hito 4, enfocado en el consumo de dat
 - Consumo de API para obtener el listado de pizzas.
 - Nueva vista de detalle de pizza consumiendo el endpoint de una pizza específica.
 - Renderizado dinámico de ingredientes con `map`.
+- Implementación de rutas con React Router.
+- Navegación entre páginas desde el componente `NavBar`.
+- Nueva vista `Profile` para mostrar información del usuario.
+- Vista `NotFound` para rutas no existentes.
+- Uso de enlaces internos con `Link` para evitar recargas de página.
 
 ## Estructura principal
 
@@ -30,13 +36,16 @@ En este punto del proyecto se completó el hito 4, enfocado en el consumo de dat
 src/
   components/
     CardPizza.jsx
-    Cart.jsx
     Footer.jsx
     Header.jsx
+    NavBar.jsx
+  pages/
+    Cart.jsx
     Home.jsx
     Login.jsx
-    NavBar.jsx
+    NotFound.jsx
     Pizza.jsx
+    profile.jsx
     Register.jsx
   utils/
     pizzas.js
@@ -55,9 +64,19 @@ npm run dev
 
 ## Estado actual
 
-La vista activa en `App.jsx` corresponde actualmente al detalle de pizza (`Pizza`). El proyecto también cuenta con componentes para `Home`, `Cart`, `Login`, `Register`, `NavBar` y `Footer`.
+La navegación principal del proyecto se encuentra configurada en `App.jsx` mediante `Routes` y `Route`. Actualmente se cuenta con las siguientes rutas:
 
-Para visualizar correctamente los datos del hito 4, la API local se ejecuto en:
+- `/` y `/home`: vista principal `Home`.
+- `/register`: formulario de registro.
+- `/login`: formulario de inicio de sesión.
+- `/cart`: vista del carrito.
+- `/pizza/p001`: vista de detalle de pizza.
+- `/profile`: vista de perfil de usuario.
+- `*`: vista `NotFound` para páginas no existentes.
+
+El componente `NavBar` utiliza enlaces internos para navegar hacia las rutas principales del proyecto. Además, muestra enlaces condicionales según el valor de `token`, permitiendo alternar entre opciones de usuario autenticado (`Profile`, `Logout`) y usuario no autenticado (`Login`, `Register`).
+
+Para visualizar correctamente los datos consumidos desde la API, la API local se ejecutó en:
 
 ```text
 http://127.0.0.1:5001/api/pizzas
