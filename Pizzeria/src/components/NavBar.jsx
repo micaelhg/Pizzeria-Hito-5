@@ -7,7 +7,7 @@ import { Link } from "react-router";
 
 function Nbar() {
   const total = 25000;
-  const token = false;
+  const token = true;
   return (
     <>
       <Navbar className="red-1" data-bs-theme="dark">
@@ -20,7 +20,7 @@ function Nbar() {
               🍕 Home
             </Nav.Link>
             <Nav.Link
-            as={Link} to="/profile"
+            as={Link} to="/Profile"
             className={token == false ? "d-none" : null} //Operador ternario
             >
               🔓 Profile
